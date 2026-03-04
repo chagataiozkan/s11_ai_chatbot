@@ -1,3 +1,6 @@
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+
 export function Chatbot({ text }) {
   return (
     <div className="flex gap-3 my-4 text-gray-600 text-sm flex-1">
@@ -25,7 +28,22 @@ export function Chatbot({ text }) {
       </span>
       <p className="leading-relaxed">
         <span className="block font-bold text-gray-700">AI </span>
-        {text}
+        <ReactMarkdown
+          remarkPlugins={[remarkGfm]}
+          components={{
+            p: (props) => <p className="mb-2" {...props} />,
+            ul: (props) => <ul className="list-disc pl-5 mb-2" {...props} />,
+            ol: (props) => <ol className="list-decimal pl-5 mb-2" {...props} />,
+            code: (props) => (
+              <code className="bg-gray-100 px-1 py-0.5 rounded" {...props} />
+            ),
+            pre: (props) => (
+              <pre className="bg-gray-100 p-2 rounded overflow-auto" {...props} />
+            ),
+          }}
+        >
+          {text}
+        </ReactMarkdown>
       </p>
     </div>
   );
